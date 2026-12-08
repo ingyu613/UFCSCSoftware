@@ -19,7 +19,7 @@
 #include <memory>
 
 // user include files
-#include "FWCore/Framework/interface/EDAnalyzer.h"
+//#include "FWCore/Framework/interface/EDAnalyzer.h"
 #include "FWCore/Framework/interface/Event.h"
 #include "FWCore/Framework/interface/MakerMacros.h"
 #include "FWCore/ParameterSet/interface/ParameterSet.h"
@@ -131,7 +131,7 @@
 
 #include "CommonTools/Statistics/interface/ChiSquaredProbability.h"
 
-#include "RecoLocalMuon/CSCValidation/src/CSCValHists.h"
+//#include "RecoLocalMuon/CSCValidation/src/CSCValHists.h"
 
 #include "DataFormats/Luminosity/interface/LumiDetails.h"
 #include "DataFormats/Luminosity/interface/LumiSummary.h"
@@ -694,7 +694,7 @@ void UFCSCRootMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& iS
 //      if(year==2016) filterName = "hltL3crIsoL1sMu22L1f0L2f10QL3f24QL3trkIsoFiltered0p09";
 //      else  filterName = "hltL3crIsoL1sSingleMu22L1f0L2f10QL3f24QL3trkIsoFiltered0p07";
 
-     if(year==2022) filterName="hltL3crIsoL1sSingleMu22L1f0L2f10QL3f24QL3trkIsoFiltered0p08";
+     if(year==2022) filterName="hltL3crIsoL1sSingleMu22L1f0L2f10QL3f24QL3trkIsoFiltered";
      //if(year==2022) filterName="hltL3crIsoL1sSingleMu22L1f0L2f10QL3f24QL3trkIsoFiltered";
       // if one directly looks at matched object, one would get all the objects which are matched 
       // For each specific object which fire the trigger there is a specific filterNames
