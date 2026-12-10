@@ -273,7 +273,7 @@ private:
   double correctedAvgInstantLumi;
   double bx_B1[3564];
   double bx_B2[3564];
-  double bx_LUMI[3564];  
+  double bx_LUMI[3564];
 */
 
   int counter;
@@ -711,7 +711,7 @@ void UFCSCRootMaker::analyze(const edm::Event &iEvent, const edm::EventSetup &iS
 	 bx_B1[i]=LumiDet->lumiBeam1Intensity(i);
 	 bx_B2[i]=LumiDet->lumiBeam2Intensity(i);
 	 bx_LUMI[i]=LumiDet->lumiValue(LumiDetails::kOCC1,i);
-	 //calibrated here but not corrected, in Hz/ub 
+	 //calibrated here but not corrected, in Hz/ub
        }
    }
    else{
@@ -900,7 +900,7 @@ void UFCSCRootMaker::beginLuminosityBlock(edm::LuminosityBlock const &lumi,
   //  edm::Handle<LumiSummary> l;
   /*  if(isDATA && isFullRECO)
     {
-      lumi.getByToken("lumiProducer", l); 
+      lumi.getByToken("lumiProducer", l);
       if (!l.isValid()){ avgInstantLumi = -999;}
       else{ avgInstantLumi = l->avgInsDelLumi();}
 */
@@ -911,7 +911,7 @@ void UFCSCRootMaker::beginLuminosityBlock(edm::LuminosityBlock const &lumi,
       if(datahandle.isValid())
 	{
 	  const LumiCorrectionParam* mydata = datahandle.product();
-	  corrfac = mydata->getCorrection(avgInstantLumi);  
+	  corrfac = mydata->getCorrection(avgInstantLumi);
 	}
 */
   //      correctedAvgInstantLumi = avgInstantLumi*corrfac; //final lumi value=correction*raw lumi value
@@ -922,7 +922,7 @@ void UFCSCRootMaker::beginLuminosityBlock(edm::LuminosityBlock const &lumi,
 void UFCSCRootMaker::endLuminosityBlock(edm::LuminosityBlock const &, edm::EventSetup const &) {}
 
 // ------------ method fills 'descriptions' with the allowed parameters for the module  ------------
-/*void UFCSCRootMaker::fillDescriptions(edm::ConfigurationDescriptions& descriptions) 
+/*void UFCSCRootMaker::fillDescriptions(edm::ConfigurationDescriptions& descriptions)
 {
   using namespace edm;
   ParameterSetDescription desc;
@@ -2170,7 +2170,7 @@ void UFCSCRootMaker::doCompTiming(const CSCComparatorDigiCollection &compars) {
         /*
 	      if(id.station()==1 && (id.ring()==1 || id.ring()==4))
 	      std::cout<<idchamber<<" "<<id.station()<<" "<<id.ring()<<" "
-	      <<strip <<std::endl;  
+	      <<strip <<std::endl;
 	    */
         indexer.dbIndex(id, strip); // strips 1-16 of ME1/1a
         // become strips 65-80 of ME1/1
@@ -3114,13 +3114,13 @@ std::vector<CSCSegment> UFCSCRootMaker::findMuonSegments(
         /*
 	      bool selected = false;
 	      std::vector<CSCRecHit2D> theseRecHits = (*dSiter).specificRecHits();
-	      for ( vector<CSCRecHit2D>::const_iterator iRH = theseRecHits.begin(); iRH != theseRecHits.end(); iRH++) 
+	      for ( vector<CSCRecHit2D>::const_iterator iRH = theseRecHits.begin(); iRH != theseRecHits.end(); iRH++)
 		{
 		  LocalPoint rhitlocal = (*iRH).localPosition();
 		  cout << "RH from Seg   (" <<rhitlocal.x()<<","<<rhitlocal.y()<<","<<rhitlocal.z()<<")"<< "   ("
-		       << posTrackRecHit.x() << "," << posTrackRecHit.y() << "," << posTrackRecHit.z() << ")     S(" 
+		       << posTrackRecHit.x() << "," << posTrackRecHit.y() << "," << posTrackRecHit.z() << ")     S("
 		       << localPos.x() << "," << localPos.y() << "," << localPos.z() << ") " << endl;
-		    
+
 
 		  if (rhitlocal.x() != posTrackRecHit.x()) continue;
 		  if (rhitlocal.y() != posTrackRecHit.y()) continue;
